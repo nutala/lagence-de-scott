@@ -2,7 +2,7 @@ import React, { useState, FormEvent, useEffect, useRef } from 'react';
 import { Plus, ArrowLeft, Trash2, Pencil, Printer, X, Receipt, ChevronUp, ChevronDown, Copy } from 'lucide-react';
 import { useAdminData } from '../AdminDataContext';
 import { Modal, Badge, EmptyState } from '../components';
-import { formatEUR, formatDate, clientName, devisTotal, splitDetails, formatRichText, DEVIS_STATUTS } from '../types';
+import { formatEUR, formatDate, clientName, clientLabel, devisTotal, splitDetails, formatRichText, DEVIS_STATUTS } from '../types';
 import type { Devis, DevisLigne, PageKey } from '../types';
 import { printInvoice } from '../pdf';
 
@@ -135,7 +135,7 @@ export default function DevisPage({ initialDetailId = null, setPage }: { initial
           <div className="card">
             <div className="card-header"><span className="card-title">Informations</span></div>
             <div className="card-body" style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-              <div><span style={{ fontSize: 12, color: 'var(--muted)' }}>Client</span><div style={{ fontSize: 14 }}>{clientName(clients, d.client_id)}</div></div>
+              <div><span style={{ fontSize: 12, color: 'var(--muted)' }}>Client</span><div style={{ fontSize: 14 }}>{clientLabel(clients, d.client_id)}</div></div>
               <div><span style={{ fontSize: 12, color: 'var(--muted)' }}>Titre</span><div style={{ fontSize: 14 }}>{d.titre || '—'}</div></div>
               <div className="form-row">
                 <div><span style={{ fontSize: 12, color: 'var(--muted)' }}>Date</span><div style={{ fontSize: 14 }}>{formatDate(d.date)}</div></div>
@@ -243,7 +243,7 @@ export default function DevisPage({ initialDetailId = null, setPage }: { initial
                   return (
                     <tr key={d.id} style={{ cursor: 'pointer' }} onClick={() => setSelected(d.id)}>
                       <td style={{ fontWeight: 500, fontFamily: 'var(--font-display)' }}>{d.numero}</td>
-                      <td>{clientName(clients, d.client_id)}</td>
+                      <td>{clientLabel(clients, d.client_id)}</td>
                       <td style={{ color: 'var(--muted)' }}>{d.titre || '—'}</td>
                       <td style={{ fontWeight: 600 }}>{formatEUR(ttc)}</td>
                       <td><Badge statut={d.statut} /></td>

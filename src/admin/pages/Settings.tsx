@@ -17,6 +17,7 @@ export default function SettingsPage() {
   const [devise, setDevise] = useState('EUR — Euro');
   const [iban, setIban] = useState('');
   const [bic, setBic] = useState('');
+  const [signature, setSignature] = useState('');
 
   const [newPwd, setNewPwd] = useState('');
   const [confirmPwd, setConfirmPwd] = useState('');
@@ -51,6 +52,7 @@ export default function SettingsPage() {
       setDevise(settings.devise);
       setIban(settings.iban);
       setBic(settings.bic);
+      setSignature(settings.signature_agence || '');
     }
   }, [settings]);
 
@@ -72,6 +74,38 @@ export default function SettingsPage() {
       bic,
     });
     notify('Paramètres enregistrés');
+  };
+
+  /**
+   * La signature a son propre bouton : la colonne `signature_agence` peut ne pas encore
+   * exister en base, et l'enregistrement global des réglages ne doit pas échouer à cause
+   * d'elle. Un échec ici ne concerne que la signature.
+   */
+  const enregistrerSignature = async () => {
+    if (!supabase) return;
+    const { error } = await supabase.from('settings').update({ signature_agence: signature }).eq('id', 1);
+    if (error) {
+      notify(`Signature non enregistrée : ${error.message}`);
+      return;
+    }
+    notify(signature ? 'Signature enregistrée' : 'Signature retirée');
+  };
+
+  /** Charge la signature en data-URI : le PDF doit rester autonome, sans URL distante. */
+  const lireSignature = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const f = e.target.files?.[0];
+    if (!f) return;
+    if (!/^image\/(png|jpeg)$/.test(f.type)) {
+      notify('Format accepté : PNG ou JPEG');
+      return;
+    }
+    if (f.size > 400 * 1024) {
+      notify('Image trop lourde (400 Ko maximum)');
+      return;
+    }
+    const lecteur = new FileReader();
+    lecteur.onload = () => setSignature(String(lecteur.result || ''));
+    lecteur.readAsDataURL(f);
   };
 
   const handlePassword = async (e: FormEvent) => {
@@ -193,6 +227,26 @@ export default function SettingsPage() {
             </div>
             <div className="form-group"><label>IBAN</label><input value={iban} onChange={(e) => setIban(e.target.value)} placeholder="FR76 ..." /></div>
             <div className="form-group"><label>BIC / SWIFT</label><input value={bic} onChange={(e) => setBic(e.target.value)} placeholder="BNPAFRPP" /></div>
+          </div>
+          <div style={{ marginTop: 24, paddingTop: 20, borderTop: '1px solid var(--border, #1e2d42)' }}>
+            <h3 style={{ fontFamily: 'var(--font-display)', fontSize: 16, marginBottom: 4 }}>Signature sur les devis</h3>
+            <p style={{ fontSize: 13, color: 'var(--muted)', marginBottom: 12 }}>
+              Imprimée dans la case « Pour l'agence ». La case « Pour le client » reste vide :
+              seule sa signature à lui vaut acceptation.
+            </p>
+            {signature ? (
+              <div style={{ display: 'flex', alignItems: 'center', gap: 16, flexWrap: 'wrap' }}>
+                <img src={signature} alt="Signature de l'agence" style={{ height: 56, background: '#fff', padding: 6, borderRadius: 8 }} />
+                <button type="button" className="btn btn-ghost" onClick={() => setSignature('')}>Retirer</button>
+              </div>
+            ) : (
+              <input type="file" accept="image/png,image/jpeg" onChange={lireSignature} />
+            )}
+            <div style={{ marginTop: 12 }}>
+              <button type="button" className="btn btn-primary" onClick={enregistrerSignature}>
+                {signature ? 'Enregistrer la signature' : 'Retirer la signature'}
+              </button>
+            </div>
           </div>
         </div>
 

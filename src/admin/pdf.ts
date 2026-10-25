@@ -27,16 +27,23 @@ export interface InvoiceDoc {
   signataireAgence?: string | null;
 }
 
-function signatureHtml(signataireAgence: string | null, rappel: string): string {
+function signatureHtml(signataireAgence: string | null, rappel: string,
+                       signature: string | null = null, dateDevis: string | null = null): string {
+  // Signature de l'agence : data-URI PNG posée dans la case « Pour l'agence ».
+  // On n'accepte qu'un data-URI d'image — jamais une URL distante, qui ferait
+  // dépendre le PDF d'un serveur tiers et pourrait être remplacée à notre insu.
+  const img = signature && /^data:image\/(png|jpeg);base64,/.test(signature)
+    ? `<img src="${signature}" alt="Signature de l'agence" style="height:46px;display:block;margin-top:4px">`
+    : '<div style="height:48px"></div>';
   return `<div style="margin-top:32px;break-inside:avoid">
     <div style="font-size:12px;color:#4b5563;border-top:1px solid #e5e7eb;padding-top:10px;margin-bottom:16px">Signatures — ${rappel}</div>
     <div style="display:flex;gap:24px">
     <div style="flex:1;border:1px solid #e5e7eb;border-radius:8px;padding:14px 16px">
       <div style="font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:#6b7280">Pour l'agence</div>
       <div style="font-size:13px;margin-top:8px">${escapeHtml(signataireAgence || "L'Agence de Scott")}</div>
-      <div style="font-size:13px;margin-top:8px">Date :</div>
+      <div style="font-size:13px;margin-top:8px">Date : ${dateDevis ? escapeHtml(formatDate(dateDevis)) : ''}</div>
       <div style="font-size:12px;color:#6b7280;margin-top:8px">Signature :</div>
-      <div style="height:48px"></div>
+      ${img}
     </div>
     <div style="flex:1;border:1px solid #e5e7eb;border-radius:8px;padding:14px 16px">
       <div style="font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:#6b7280">Pour le client</div>
@@ -77,8 +84,10 @@ export function buildInvoiceHtml(doc: InvoiceDoc): string {
     )
     .join('');
 
+  const libelleClient = client ? ((client.entreprise || '').trim() || client.nom) : 'Client supprimé';
   const clientHtml = client
-    ? `<div style="font-size:14px;font-weight:600">${escapeHtml(client.nom)}${client.entreprise ? ` · ${escapeHtml(client.entreprise)}` : ''}</div>
+    ? `<div style="font-size:14px;font-weight:600">${escapeHtml(libelleClient)}</div>
+      ${(client.entreprise || '').trim() && client.nom ? `<div class="muted" style="font-size:13px;margin-top:2px">Contact : ${escapeHtml(client.nom)}</div>` : ''}
       ${client.adresse ? `<div class="muted" style="font-size:13px;margin-top:2px">${escapeHtml(client.adresse)}</div>` : ''}
       ${client.email ? `<div class="muted">${escapeHtml(client.email)}</div>` : ''}
       ${client.telephone ? `<div class="muted">${escapeHtml(client.telephone)}</div>` : ''}`
@@ -134,7 +143,7 @@ export function buildInvoiceHtml(doc: InvoiceDoc): string {
     </div>
     ${ibanHtml}
     ${notes ? `<div class="notes">${formatRichText(notes)}</div>` : ''}
-    ${type === 'devis' ? signatureHtml(signataireAgence ?? null, `Devis ${escapeHtml(numero)} du ${formatDate(date)} — ${escapeHtml(client ? `${client.nom}${client.entreprise ? ` · ${client.entreprise}` : ''}` : 'Client supprimé')} — Total TTC ${escapeHtml(formatEUR(ttc))}`) : ''}
+    ${type === 'devis' ? signatureHtml(signataireAgence ?? null, `Devis ${escapeHtml(numero)} du ${formatDate(date)} — ${escapeHtml(libelleClient)} — Total TTC ${escapeHtml(formatEUR(ttc))}`, settings?.signature_agence ?? null, date) : ''}
     <div style="margin-top:32px;text-align:center;font-size:11px;color:#6b7280;font-style:italic">TVA non applicable, art. 293 B du CGI</div>
     <div class="foot">${escapeHtml(agence)} — Document généré le ${new Date().toLocaleDateString('fr-FR')}.</div>
   </body></html>`;

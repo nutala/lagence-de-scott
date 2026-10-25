@@ -110,7 +110,9 @@ create table if not exists public.settings (
   tva_default numeric not null default 20,
   devise text not null default 'EUR — Euro',
   iban text not null default '',
-  bic text not null default ''
+  bic text not null default '',
+  -- signature du responsable (PNG data-URI) imprimée dans la case « Pour l'agence » des devis
+  signature_agence text not null default ''
 );
 
 create table if not exists public.activites (

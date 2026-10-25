@@ -128,6 +128,8 @@ export interface Settings {
   devise: string;
   iban: string;
   bic: string;
+  /** Signature du responsable, PNG en data-URI, imprimée dans la case « Pour l'agence » des devis. */
+  signature_agence?: string;
 }
 
 export interface Activite {
@@ -218,6 +220,20 @@ export function clientName(clients: Client[], id: string | null): string {
   if (!id) return 'Aucun client';
   const c = clients.find((x) => x.id === id);
   return c ? c.nom : 'Client supprimé';
+}
+
+/**
+ * Nom à porter sur un document commercial (devis, facture) et dans les listes de devis :
+ * l'ENTREPRISE d'abord — c'est elle qui contracte et qui paie —, la personne n'étant que
+ * le contact. Un devis émis au nom d'Anne-Claire NICOLAS pour le magasin Saveurs et
+ * Couleurs est un devis au nom d'une personne physique : ni le bon débiteur, ni la bonne
+ * entité en cas de litige.
+ */
+export function clientLabel(clients: Client[], id: string | null): string {
+  if (!id) return 'Aucun client';
+  const c = clients.find((x) => x.id === id);
+  if (!c) return 'Client supprimé';
+  return (c.entreprise || '').trim() || c.nom;
 }
 
 export function projetTitle(projets: Projet[], id: string | null): string {
