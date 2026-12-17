@@ -1,3 +1,4 @@
+import { googlePage, googlePrice } from './GoogleOffer';
 import React from 'react';
 import { motion } from 'motion/react';
 import {
@@ -192,6 +193,14 @@ export default function PacksSection({ onCta }: { onCta: (name: string) => void 
             <PackCard key={pack.name} pack={pack} index={i} onCta={onCta} />
           ))}
         </div>
+
+        <aside className="mt-8 p-6 md:p-8 rounded-3xl bg-navy-700 flex flex-wrap items-center justify-between gap-5">
+          <div>
+            <h3 className="font-display text-2xl font-bold mb-2">Allez plus loin avec Google Maps</h3>
+            <p className="text-slate-300">En option avec chaque pack, création ou optimisation de votre fiche Google Business.</p>
+          </div>
+          <a className="text-sun-400 font-bold underline underline-offset-4" href={googlePage}>Découvrir l’option à {googlePrice} →</a>
+        </aside>
 
         <motion.div
           initial={{ opacity: 0 }}

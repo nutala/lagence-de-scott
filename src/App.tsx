@@ -1,3 +1,4 @@
+import { GoogleOffer, googlePrice } from './GoogleOffer';
 import React, { useState, useEffect, FormEvent, lazy, Suspense } from 'react';
 import { MotionConfig, motion, useReducedMotion, AnimatePresence, useMotionValue, useSpring } from 'motion/react';
 import {
@@ -153,6 +154,10 @@ function MainContent({ onShowMentions, onShowCGV }: { onShowMentions: () => void
   const [offre, setOffre] = useState<string | null>(null);
 
   const reduced = useReducedMotion();
+  const [google, setGoogle] = useState(() => {
+    const params = new URLSearchParams(window.location.search);
+    return params.get('s') !== 'scottly' && params.get('service') === 'fiche-google';
+  });
   const [pack, setPack] = useState('');
   const [sendFailed, setSendFailed] = useState(false);
 
@@ -218,6 +223,7 @@ function MainContent({ onShowMentions, onShowCGV }: { onShowMentions: () => void
 
     setSendFailed(false);
     setFormErrors({});
+    const services = [pack && `pack ${pack}`, google && 'Fiche Google Business'].filter(Boolean);
     setIsSubmitting(true);
 
     try {
@@ -231,10 +237,12 @@ function MainContent({ onShowMentions, onShowCGV }: { onShowMentions: () => void
         body: JSON.stringify({
           name,
           email,
-          message: pack ? `Pack ${pack}\n\n${message}` : message,
-          _subject: pack ? `Demande de devis — pack ${pack}` : origine === 'scottly'
-            ? `Demande de démo Scottly${offre ? ` — offre ${offre.charAt(0).toUpperCase() + offre.slice(1)}` : ''}`
-            : "Nouveau message de L'Agence de Scott",
+          message: [pack && `Pack ${pack}`, google && `Fiche Google Business — ${googlePrice}`, message].filter(Boolean).join('\n\n'),
+          _subject: services.length
+            ? `Demande de devis — ${services.join(' + ')}`
+            : origine === 'scottly'
+              ? `Demande de démo Scottly${offre ? ` — offre ${offre.charAt(0).toUpperCase() + offre.slice(1)}` : ''}`
+              : "Nouveau message de L'Agence de Scott",
           _captcha: "false"
         })
       });
@@ -245,6 +253,7 @@ function MainContent({ onShowMentions, onShowCGV }: { onShowMentions: () => void
         throw new Error('FormSubmit did not confirm delivery');
       }
       form.reset();
+      setGoogle(false);
       setPack('');
       setIsSubmittedSuccessfully(true);
     } catch {
@@ -444,6 +453,8 @@ function MainContent({ onShowMentions, onShowCGV }: { onShowMentions: () => void
               </div>
             </motion.div>
 
+            <GoogleOffer />
+
             {/* Assistance */}
             <motion.div initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }} className="lg:col-span-3 rounded-[2rem] bg-sun-500 text-navy-900 p-6 sm:p-10 xl:p-16 relative overflow-hidden group">
               <div className="absolute inset-0 bg-noise opacity-30"></div>
@@ -631,6 +642,16 @@ function MainContent({ onShowMentions, onShowCGV }: { onShowMentions: () => void
                       </div>
                     </div>
 
+                    {(google || pack || origine !== 'scottly') && (
+                      <label className="flex items-start gap-3 cursor-pointer rounded-2xl p-4 border border-white/15 bg-white/5 has-checked:border-sun-400">
+                        <input type="checkbox" name="google" checked={google} disabled={isSubmitting}
+                          onChange={event => setGoogle(event.target.checked)} className="shrink-0 w-5 h-5 mt-1 accent-sun-400" />
+                        <span>
+                          <strong>Je souhaite {pack && 'aussi '}une fiche Google Business ({pack && '+'}{googlePrice})</strong>
+                          <span className="block text-sm mt-1 text-slate-300">Création ou optimisation complète. La fiche est gratuite, seul l’accompagnement est facturé.</span>
+                        </span>
+                      </label>
+                    )}
                     <div className="space-y-4">
                       <div className="flex items-start gap-3 pt-2 text-left">
                         <input 

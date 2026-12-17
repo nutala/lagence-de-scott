@@ -1,0 +1,12 @@
+<svg viewBox="0 0 320 240" xmlns="http://www.w3.org/2000/svg">
+  <defs><clipPath id="frame"><rect width="320" height="240" rx="28"/></clipPath></defs>
+  <g clip-path="url(#frame)">
+    <rect width="320" height="240" fill="#112d48"/>
+    <path d="M0 0H120L70 70 0 93ZM320 130L274 147 220 240H320" fill="#245444"/>
+    <path d="M-20 174L350 30M112 -20L235 260M-20 75L320 215M20 250L220 -10M0 220L335 95" stroke="#41607b" stroke-width="8"/>
+    <path d="M-10 91Q48 92 77 165T220 192T340 185" stroke="#2f8ebd" stroke-width="14" fill="none"/>
+    <ellipse cx="160" cy="159" rx="29" ry="9" fill="#040a12" opacity=".7"/>
+    <path d="M160 159Q108 105 108 79a52 52 0 1 1 104 0Q212 105 160 159" fill="#ffa345"/>
+    <circle cx="160" cy="79" r="20" fill="#08162a"/>
+  </g>
+</svg>

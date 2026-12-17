@@ -1,6 +1,7 @@
 import React from 'react';
 
 export const pages = {
+  'fiche-google-business': 'Fiche Google Business dans le Haut-Rhin',
   'creation-site-internet': 'Création de sites internet dans le Haut-Rhin',
   'creation-site-internet-thann': 'Création de sites internet à Thann',
   'creation-site-internet-saint-amarin': 'Création de sites internet à Saint-Amarin',

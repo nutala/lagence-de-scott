@@ -1,3 +1,4 @@
+import { googleContact, googlePage, googlePrice } from '../src/GoogleOffer';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import type { Plugin } from 'vite';
@@ -56,12 +57,22 @@ const topics: Record<Slug, Topic> = {
     ],
     related: ['realisations', 'creation-site-internet', 'tarifs'],
   },
+  'fiche-google-business': {
+    intro: `Création ou optimisation complète de votre fiche d’établissement Google pour ${googlePrice}. Une intervention ponctuelle, avec ou sans site internet.`,
+    sections: [
+      ['Vos clients vous cherchent à proximité', 'Un habitant de Thann cherche un artisan qui intervient à domicile. Un visiteur de Saint-Amarin veut savoir si votre boutique est ouverte. Sur Google et Maps, votre fiche leur permet de vérifier votre secteur, de vous appeler ou de lancer un itinéraire.'],
+      ['Ce que comprend le forfait', 'Je vérifie d’abord si une fiche existe pour éviter les doublons. Ensemble, nous choisissons les catégories, précisons les services, les horaires et les coordonnées, puis ajoutons vos photos. Je vous accompagne dans les étapes de validation demandées par Google.'],
+      ['Pour démarrer', 'Indiquez le nom de votre établissement, votre commune et le lien de votre fiche si elle existe. Vous gardez la propriété de votre profil. Un accès gestionnaire suffit pour intervenir sur une fiche existante. Ne communiquez jamais vos identifiants.', googleContact, 'Demander un devis pour ma fiche'],
+    ],
+    related: ['tarifs', 'creation-site-internet-saint-amarin', 'creation-site-internet-thann'],
+  },
   tarifs: {
     intro: 'Site vitrine dès 490 € TTC, site de 3 à 5 pages dès 790 € TTC ou projet sur devis. Comparez les prestations avant de choisir votre formule.',
     sections: [
       ['Vitrine · dès 490 € TTC', 'Une page adaptée au mobile avec présentation, coordonnées, formulaire, référencement de base, hébergement et mise en ligne. Un format simple pour lancer une activité locale.', '/?pack=Vitrine#contact', 'Choisir Vitrine'],
       ['Signature · dès 790 € TTC', 'Trois à cinq pages avec design personnalisé, référencement local, formulaire, hébergement et mise en ligne. Utile pour détailler plusieurs prestations.', '/?pack=Signature#contact', 'Choisir Signature'],
       ['Prestige · sur devis', 'Boutique, réservation ou espace client, le prix dépend des fonctionnalités. Précisez le nombre de produits, les modes de paiement ou les outils à connecter.', '/?pack=Prestige#contact', 'Demander un devis Prestige'],
+      [`Fiche Google Business · ${googlePrice}`, 'Création ou optimisation complète, seule ou en complément de votre site. Google propose la fiche gratuitement. Le forfait couvre mon intervention.', googlePage, 'Découvrir la prestation'],
       ['Paiement et renouvellement', 'Sauf conditions différentes au devis, le règlement se fait à 50 % à la commande et 50 % à la livraison. Vérifiez la durée de l’hébergement, le nom de domaine, les licences et la maintenance pour connaître vos frais futurs.', '/#cgv', 'Lire les conditions générales'],
     ],
     related: ['creation-site-internet', 'realisations'],
@@ -80,6 +91,8 @@ const origin = 'https://lagencedescott.fr';
 function renderPage(slug: Slug) {
   const topic = topics[slug];
   const title = pages[slug];
+  const isGoogle = slug === 'fiche-google-business';
+  const contact = isGoogle ? googleContact : '/#contact';
   const url = origin + '/' + slug + '/';
   return '<!doctype html>' + renderToStaticMarkup(
     <html lang="fr">
@@ -97,11 +110,12 @@ function renderPage(slug: Slug) {
         <link rel="stylesheet" href="/pages.css" />
       </head>
       <body>
-        <header><a href="/"><img src="/scott.webp" width="56" height="56" alt="" />L’Agence de Scott</a><a href="/#contact">Contact ↗</a></header>
+        <header><a href="/"><img src="/scott.webp" width="56" height="56" alt="" />L’Agence de Scott</a><a href={contact}>Contact ↗</a></header>
         <main>
+          {isGoogle && <img className="local-map" src="/local-map.svg" alt="" />}
           <h1>{title}<span>.</span></h1>
           <p>{topic.intro}</p>
-          <a className="cta" href="/#contact">{slug === 'depannage-informatique' ? 'Demander une intervention' : 'Parler de mon projet'} →</a>
+          <a className="cta" href={contact}>{isGoogle ? 'Demander un devis pour ma fiche' : slug === 'depannage-informatique' ? 'Demander une intervention' : 'Parler de mon projet'} →</a>
           {topic.sections.map(([heading, body, href, label], index) =>
             <section key={heading}>
               <div>
@@ -111,9 +125,19 @@ function renderPage(slug: Slug) {
               <div><p>{body}</p>{href && <a href={href}>{label} →</a>}</div>
             </section>
           )}
+          {isGoogle && (
+            <section>
+              <h2>Questions fréquentes</h2>
+              <div>
+                <details><summary>La fiche Google est-elle payante ?</summary><p>Google propose la fiche gratuitement. Les {googlePrice} rémunèrent mon travail de création ou d’optimisation, sans abonnement.</p></details>
+                <details><summary>Puis-je en profiter sans boutique ?</summary><p>Oui, si vous vous déplacez pour rencontrer vos clients, vous pouvez indiquer une zone desservie et masquer votre adresse privée. Une activité exclusivement en ligne ne remplit pas ce critère.</p></details>
+                <details><summary>Quand serai-je visible sur Maps ?</summary><p>Google décide des modalités de vérification et des délais de publication. Je vous accompagne dans ces démarches sans garantir de date ni de position dans les résultats.</p></details>
+              </div>
+            </section>
+          )}
           <nav aria-label="À découvrir">{topic.related.map(key => <a key={key} href={'/' + key + '/'}>{pages[key]} ↗</a>)}</nav>
         </main>
-        <footer><a href="/">← Accueil</a><a href="/#mentions-legales">Mentions légales</a><a href="/#contact">Contact</a></footer>
+        <footer><a href="/">← Accueil</a><a href="/#mentions-legales">Mentions légales</a><a href={contact}>Contact</a></footer>
       </body>
     </html>
   );
