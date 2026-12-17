@@ -60,7 +60,7 @@ const topics: Record<Slug, Topic> = {
     intro: 'Site vitrine dès 490 € TTC, site de 3 à 5 pages dès 790 € TTC ou projet sur devis. Comparez les prestations avant de choisir votre formule.',
     sections: [
       ['Vitrine · dès 490 € TTC', 'Une page adaptée au mobile avec présentation, coordonnées, formulaire, référencement de base, hébergement et mise en ligne. Un format simple pour lancer une activité locale.', '/?pack=Vitrine#contact', 'Choisir Vitrine'],
-      ['Signature · dès 790 € TTC', 'Trois à cinq pages avec design personnalisé, référencement local, fiche Google Business offerte, formulaire, hébergement et mise en ligne. Utile pour détailler plusieurs prestations.', '/?pack=Signature#contact', 'Choisir Signature'],
+      ['Signature · dès 790 € TTC', 'Trois à cinq pages avec design personnalisé, référencement local, formulaire, hébergement et mise en ligne. Utile pour détailler plusieurs prestations.', '/?pack=Signature#contact', 'Choisir Signature'],
       ['Prestige · sur devis', 'Boutique, réservation ou espace client, le prix dépend des fonctionnalités. Précisez le nombre de produits, les modes de paiement ou les outils à connecter.', '/?pack=Prestige#contact', 'Demander un devis Prestige'],
       ['Paiement et renouvellement', 'Sauf conditions différentes au devis, le règlement se fait à 50 % à la commande et 50 % à la livraison. Vérifiez la durée de l’hébergement, le nom de domaine, les licences et la maintenance pour connaître vos frais futurs.', '/#cgv', 'Lire les conditions générales'],
     ],

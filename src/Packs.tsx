@@ -43,7 +43,7 @@ const PACKS: Pack[] = [
   },
   {
     name: "Signature",
-    desc: "Une page par prestation, vos réalisations et une fiche Google pour être trouvé près de chez vous.",
+    desc: "Présentez vos prestations et vos réalisations sur un site optimisé pour les recherches locales.",
     priceLabel: "À partir de",
     price: "790",
     priceTtc: true,
@@ -51,7 +51,6 @@ const PACKS: Pack[] = [
       { icon: Monitor, label: "Site vitrine 3 à 5 pages" },
       { icon: Heart, label: "Design sur mesure et moderne" },
       { icon: Search, label: "SEO local optimisé" },
-      { icon: MapPin, label: "Fiche Google Business offerte", note: "(Valeur 150 €)" },
       { icon: Mail, label: "Formulaire de contact" },
       { icon: Globe, label: "Hébergement & mise en ligne" },
       { icon: Zap, label: "Évolutif" },
