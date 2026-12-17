@@ -49,7 +49,7 @@
   }
   
   .text-outline {
-    -webkit-text-stroke: 1px rgba(255,255,255,0.4);
+    -webkit-text-stroke: 1px rgba(255,255,255,0.75);
     color: transparent;
   }
   .text-outline-hover {
@@ -66,3 +66,13 @@
 ::-webkit-scrollbar-track { background: var(--color-navy-900); }
 ::-webkit-scrollbar-thumb { background: var(--color-navy-700); border-radius: 4px; }
 ::-webkit-scrollbar-thumb:hover { background: var(--color-sun-500); }
+
+@media (prefers-reduced-motion: no-preference) {
+  html:has(#hero) { scroll-behavior: smooth; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body:has(#hero) :is(*), body:has(#hero) *::before, body:has(#hero) *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

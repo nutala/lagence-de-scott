@@ -27,7 +27,7 @@ type Pack = {
 const PACKS: Pack[] = [
   {
     name: "Vitrine",
-    desc: "Pour lancer votre présence en ligne.",
+    desc: "Une page pour présenter votre métier, vos horaires et vos coordonnées.",
     priceLabel: "À partir de",
     price: "490",
     priceTtc: true,
@@ -43,7 +43,7 @@ const PACKS: Pack[] = [
   },
   {
     name: "Signature",
-    desc: "Le meilleur équilibre entre qualité, visibilité et fonctionnalités.",
+    desc: "Une page par prestation, vos réalisations et une fiche Google pour être trouvé près de chez vous.",
     priceLabel: "À partir de",
     price: "790",
     priceTtc: true,
@@ -56,12 +56,12 @@ const PACKS: Pack[] = [
       { icon: Globe, label: "Hébergement & mise en ligne" },
       { icon: Zap, label: "Évolutif" },
     ],
-    cta: "Lancer mon projet",
+    cta: "Choisir Signature",
     variant: "signature",
   },
   {
     name: "Prestige",
-    desc: "Une solution entièrement sur mesure pour les projets ambitieux.",
+    desc: "Pour vendre en ligne, prendre des réservations ou ouvrir un espace client.",
     priceDevis: true,
     features: [
       { icon: Star, label: "Site entièrement sur mesure" },
@@ -71,7 +71,7 @@ const PACKS: Pack[] = [
       { icon: Heart, label: "Design premium & animations" },
       { icon: Users, label: "Accompagnement personnalisé" },
     ],
-    cta: "Parlons de votre projet",
+    cta: "Demander un devis Prestige",
     variant: "outline",
   },
 ];
@@ -83,7 +83,7 @@ const TRUST = [
   { icon: Heart, label: "Passionné & Engagé", sub: "Votre projet, ma priorité" },
 ];
 
-function PackCard({ pack, onCta, index }: { pack: Pack; onCta: () => void; index: number; key?: string }) {
+function PackCard({ pack, onCta, index }: { pack: Pack; onCta: (name: string) => void; index: number; key?: string }) {
   const isSignature = pack.variant === "signature";
 
   return (
@@ -92,7 +92,7 @@ function PackCard({ pack, onCta, index }: { pack: Pack; onCta: () => void; index
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ delay: index * 0.12, duration: 0.6 }}
-      className={`relative flex flex-col rounded-[2rem] p-10 md:p-12 transition-transform duration-300 hover:-translate-y-1 ${
+      className={`relative flex flex-col rounded-[2rem] p-6 sm:p-8 xl:p-10 transition-transform duration-300 hover:-translate-y-1 ${
         isSignature
           ? "bg-leaf-900 border border-leaf-600 shadow-xl"
           : "bg-navy-800 border border-white/5"
@@ -155,7 +155,7 @@ function PackCard({ pack, onCta, index }: { pack: Pack; onCta: () => void; index
       </ul>
 
       <button
-        onClick={onCta}
+        onClick={() => onCta(pack.name)}
         className={`w-full flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-xs font-bold tracking-[0.1em] uppercase transition-all duration-200 border ${
           isSignature
             ? "bg-white text-navy-900 border-white hover:bg-sun-400 hover:border-sun-400 hover:text-navy-900"
@@ -169,9 +169,9 @@ function PackCard({ pack, onCta, index }: { pack: Pack; onCta: () => void; index
   );
 }
 
-export default function PacksSection({ onCta }: { onCta: () => void }) {
+export default function PacksSection({ onCta }: { onCta: (name: string) => void }) {
   return (
-    <section className="relative py-32 overflow-hidden bg-navy-900 border-t border-white/5">
+    <section id="tarifs" className="scroll-mt-28 relative py-16 md:py-28 overflow-hidden bg-navy-900 border-t border-white/5">
       <div className="max-w-[90rem] mx-auto px-6">
         <header className="text-center mb-14 relative z-10">
           <p className="flex items-center justify-center gap-4 text-xs font-bold tracking-[0.25em] uppercase text-slate-400 mb-4">
@@ -183,11 +183,12 @@ export default function PacksSection({ onCta }: { onCta: () => void }) {
             Des <span className="text-outline">solutions adaptées</span> à votre projet
           </h2>
           <p className="text-lg text-slate-400 max-w-lg mx-auto">
-            Sans abonnement. Un seul objectif : votre réussite.
+            Création sans abonnement. Comptez généralement 3 à 4 semaines une fois le devis validé, l’acompte versé et vos contenus reçus.
+            <a href="/tarifs/" className="block mt-4 text-sun-400 underline underline-offset-4">Comparer les tarifs et les frais à prévoir</a>
           </p>
         </header>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-start relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start relative z-10">
           {PACKS.map((pack, i) => (
             <PackCard key={pack.name} pack={pack} index={i} onCta={onCta} />
           ))}

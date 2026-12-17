@@ -1,9 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://lagencedescott.fr/</loc>
-    <lastmod>2026-05-26</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
-  </url>
+  <url><loc>https://lagencedescott.fr/</loc></url>
+  <url><loc>https://lagencedescott.fr/creation-site-internet/</loc></url>
+  <url><loc>https://lagencedescott.fr/creation-site-internet-thann/</loc></url>
+  <url><loc>https://lagencedescott.fr/creation-site-internet-saint-amarin/</loc></url>
+  <url><loc>https://lagencedescott.fr/depannage-informatique/</loc></url>
+  <url><loc>https://lagencedescott.fr/identite-visuelle/</loc></url>
+  <url><loc>https://lagencedescott.fr/tarifs/</loc></url>
+  <url><loc>https://lagencedescott.fr/realisations/</loc></url>
 </urlset>
