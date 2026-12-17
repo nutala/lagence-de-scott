@@ -556,8 +556,8 @@ function MainContent({ onShowMentions, onShowCGV }: { onShowMentions: () => void
 
       {/* Contact Section */}
       <section id="contact" className="py-16 md:py-28 relative flex items-center bg-navy-800 scroll-mt-28">
-        <div className="absolute inset-0 bg-sun-500 mix-blend-overlay opacity-5"></div>
-        <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-sun-500/20 rounded-full blur-[150px] -translate-y-1/2 translate-x-1/3"></div>
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-sun-500 mix-blend-overlay opacity-5"></div>
+        <div aria-hidden="true" className="pointer-events-none absolute top-0 right-0 w-[800px] h-[800px] bg-sun-500/20 rounded-full blur-[150px] -translate-y-1/2 translate-x-1/3"></div>
 
         <div className="max-w-[90rem] mx-auto px-6 w-full relative z-10">
           <div className="grid lg:grid-cols-2 gap-16 lg:gap-24">
